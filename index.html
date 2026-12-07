@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Social Media Analytics &mdash; Nov 30&ndash;Dec 6, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root{
+      --bg:#EFF6FF;--white:#FFFFFF;--navy:#1E3A8A;--navy-d:#0F2044;
+      --blue:#2563EB;--blue-m:#3B82F6;--sky:#DBEAFE;--sky-d:#BFDBFE;
+      --text:#0F172A;--text-m:#334155;--muted:#64748B;--border:#CBD5E1;--border-l:#E2E8F0;
+      --green:#15803D;--green-l:#DCFCE7;--amber:#D97706;--amber-l:#FEF3C7;
+      --red:#DC2626;--red-l:#FEE2E2;--purple:#7C3AED;--purple-l:#F5F3FF;
+      --r:12px;--r-lg:18px;--r-xl:24px;--r-pill:9999px;
+      --sh:0 1px 3px rgba(0,0,0,0.09),0 1px 2px rgba(0,0,0,0.05);
+      --sh-md:0 4px 6px rgba(0,0,0,0.07),0 2px 4px rgba(0,0,0,0.04);
+      --sh-lg:0 10px 24px rgba(0,0,0,0.09),0 4px 6px rgba(0,0,0,0.04);
+      --sh-blue:0 4px 14px rgba(37,99,235,0.18);
+      --font:"Inter",system-ui,sans-serif;--ease:cubic-bezier(0.22,1,0.36,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    /* HEADER */
+    header{background:linear-gradient(135deg,var(--navy-d) 0%,var(--navy) 55%,#1D4ED8 100%);
+      border-bottom:3px solid var(--blue-m);box-shadow:var(--sh-lg);position:sticky;top:0;z-index:100}
+    .hi{max-width:1200px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .logo-pair{display:flex;gap:8px;flex-shrink:0}
+    .logo{width:52px;height:52px;background:rgba(255,255,255,0.10);border:1.5px solid rgba(255,255,255,0.24);
+      border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .l1{font-size:0.90rem;font-weight:900;color:#fff;letter-spacing:0.04em}
+    .l2{font-size:0.25rem;color:rgba(255,255,255,0.62);letter-spacing:0.20em;text-transform:uppercase;margin-top:2px;text-align:center}
+    .htxt h1{font-size:1.28rem;font-weight:800;color:#fff;letter-spacing:-0.02em}
+    .htxt p{font-size:0.77rem;color:rgba(255,255,255,0.66);margin-top:3px}
+    .hbadge{margin-left:auto;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);
+      border-radius:var(--r-lg);padding:8px 18px;text-align:right;flex-shrink:0}
+    .hb-t{font-size:0.84rem;font-weight:700;color:#fff}
+    .hb-s{font-size:0.67rem;color:rgba(255,255,255,0.58);margin-top:2px}
+    /* MAIN */
+    main{max-width:1200px;margin:0 auto;padding:36px 24px}
+    section{margin-bottom:46px}
+    /* ACCOUNT HEADER */
+    .acc-hd{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:14px 18px;
+      border-radius:var(--r-xl);border:1px solid var(--border);background:var(--white);box-shadow:var(--sh-md)}
+    .acc-hd.t{border-left:4px solid var(--blue)}.acc-hd.g{border-left:4px solid var(--green)}
+    .acc-ico{width:44px;height:44px;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+    .acc-ico.t{background:var(--sky)}.acc-ico.g{background:var(--green-l)}
+    .acc-ico span{font-size:0.80rem;font-weight:900}
+    .acc-ico.t span{color:var(--blue)}.acc-ico.g span{color:var(--green)}
+    .acc-title h2{font-size:1.02rem;font-weight:800;color:var(--navy)}
+    .acc-title p{font-size:0.74rem;color:var(--muted);margin-top:2px}
+    .acc-tots{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+    .at-v{font-size:1.35rem;font-weight:900;color:var(--navy);line-height:1;text-align:center}
+    .at-l{font-size:0.60rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:3px;font-weight:600;text-align:center}
+    /* SLABEL */
+    .slabel{display:inline-flex;align-items:center;gap:6px;background:var(--sky);border:1px solid var(--sky-d);
+      border-radius:var(--r-pill);padding:4px 13px;font-size:0.66rem;font-weight:800;color:var(--blue);
+      text-transform:uppercase;letter-spacing:0.12em;margin-bottom:14px;box-shadow:var(--sh)}
+    .slabel.gr{background:var(--green-l);border-color:#BBF7D0;color:var(--green)}
+    /* BANNERS */
+    .b-blue{background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border:1px solid var(--sky-d);
+      border-left:4px solid var(--blue);border-radius:var(--r-xl);
+      padding:14px 20px;margin-bottom:20px;font-size:0.83rem;color:var(--text-m);line-height:1.65;box-shadow:var(--sh-md)}
+    .b-blue strong{color:var(--navy)}
+    .b-red{background:var(--red-l);border:1px solid #FECACA;border-left:4px solid var(--red);
+      border-radius:var(--r-xl);padding:13px 18px;margin-bottom:16px;font-size:0.82rem;color:#7F1D1D;line-height:1.6}
+    .b-amber{background:var(--amber-l);border:1px solid #FDE68A;border-left:4px solid var(--amber);
+      border-radius:var(--r-xl);padding:12px 18px;margin-bottom:16px;font-size:0.81rem;color:#78350F;line-height:1.6}
+    .b-green{background:var(--green-l);border:1px solid #BBF7D0;border-left:4px solid var(--green);
+      border-radius:var(--r-xl);padding:12px 18px;margin-bottom:16px;font-size:0.81rem;color:#14532D;line-height:1.6}
+    /* KPI */
+    .kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:11px;margin-bottom:20px}
+    .kcard{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);
+      padding:17px 12px;text-align:center;box-shadow:var(--sh);
+      transition:transform 0.23s var(--ease),box-shadow 0.23s var(--ease),border-color 0.23s var(--ease)}
+    .kcard:hover{transform:translateY(-3px);box-shadow:var(--sh-blue);border-color:var(--blue-m)}
+    .kcard.bt{border-top:3px solid var(--blue)}.kcard.gt{border-top:3px solid var(--green)}
+    .kcard.at{border-top:3px solid var(--amber)}.kcard.rt{border-top:3px solid var(--red)}
+    .ki{font-size:1.30rem;margin-bottom:6px}
+    .kv{font-size:1.75rem;font-weight:900;color:var(--navy);line-height:1;letter-spacing:-0.03em}
+    .kl{font-size:0.61rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.09em;margin-top:5px;font-weight:600}
+    .ks{font-size:0.63rem;margin-top:4px;font-weight:600}
+    .ks.up{color:var(--green)}.ks.dn{color:var(--red)}.ks.nu{color:var(--blue)}.ks.wn{color:var(--amber)}
+    /* BADGE */
+    .rbadge{display:inline-block;font-size:0.57rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;
+      background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:1px solid #F59E0B;
+      border-radius:var(--r-pill);padding:1px 8px;color:#78350F;vertical-align:middle;margin-left:4px}
+    .dbadge{display:inline-block;font-size:0.57rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;
+      background:var(--red-l);border:1px solid #FECACA;border-radius:var(--r-pill);
+      padding:1px 8px;color:var(--red);vertical-align:middle;margin-left:4px}
+    /* TABLE */
+    .twrap{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);
+      overflow:hidden;box-shadow:var(--sh-md);overflow-x:auto;margin-bottom:16px}
+    table{width:100%;border-collapse:collapse;font-size:0.80rem}
+    thead tr.bh{background:linear-gradient(135deg,var(--navy-d),var(--navy))}
+    thead tr.gh{background:linear-gradient(135deg,#14532D,var(--green))}
+    thead th{color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:10px 12px;text-align:left;font-size:0.65rem;white-space:nowrap}
+    tbody tr{border-bottom:1px solid var(--border-l);transition:background 0.11s}
+    tbody tr:last-child{border-bottom:none}
+    tbody tr:nth-child(even){background:#F8FAFC}
+    tbody tr:hover{background:var(--sky)}
+    tbody tr.pk{background:#EFF6FF;border-left:3px solid var(--blue)}
+    tbody tr.rec{background:#FFF7ED;border-left:3px solid var(--amber)}
+    tbody tr.hi-row{background:#F0FDF4;border-left:3px solid var(--green)}
+    tbody td{padding:8px 12px;color:var(--text)}
+    td.pk{color:var(--navy);font-weight:800} td.hi{color:var(--green);font-weight:700}
+    td.lo{color:var(--red);font-weight:700} td.mu{color:var(--muted);font-size:0.76rem;font-style:italic}
+    td.wn{color:var(--amber);font-weight:700} td.dim{color:#94A3B8}
+    td.fb-c{color:#1D4ED8;font-weight:700} td.ig-c{color:#9D174D;font-weight:700} td.li-c{color:#0369A1;font-weight:700}
+    tfoot tr{background:var(--navy);border-top:2px solid var(--blue-m)}
+    tfoot td{padding:9px 12px;font-weight:800;color:#fff;font-size:0.81rem}
+    /* INLINE TAG */
+    .itag{display:inline-block;font-size:0.57rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;
+      border-radius:var(--r-pill);padding:1px 7px;border:1px solid;vertical-align:middle;margin-left:4px}
+    .itag-b{background:var(--sky);border-color:var(--sky-d);color:var(--blue)}
+    .itag-g{background:var(--green-l);border-color:#BBF7D0;color:var(--green)}
+    .itag-a{background:var(--amber-l);border-color:#FDE68A;color:var(--amber)}
+    .itag-r{background:var(--red-l);border-color:#FECACA;color:var(--red)}
+    /* DEMO GRID */
+    .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+    @media(max-width:600px){.demo-grid{grid-template-columns:1fr}}
+    .demo-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:18px;box-shadow:var(--sh-md)}
+    .demo-title{font-size:0.70rem;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:12px}
+    .demo-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:0.78rem}
+    .demo-label{min-width:60px;color:var(--text-m);font-weight:600}
+    .demo-bg{flex:1;background:var(--border-l);border-radius:var(--r-pill);height:9px;overflow:hidden}
+    .demo-fill{height:9px;border-radius:var(--r-pill)}
+    .demo-pct{min-width:40px;text-align:right;font-size:0.73rem;font-weight:700;color:var(--navy)}
+    /* CHARTS */
+    .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:15px}
+    .cfull{grid-column:1/-1}
+    .ch{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);
+      padding:18px;box-shadow:var(--sh-md);transition:box-shadow 0.23s var(--ease)}
+    .ch:hover{box-shadow:var(--sh-lg)}
+    .ch-title{font-size:0.67rem;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.10em;margin-bottom:13px}
+    .ch canvas{max-height:240px}
+    /* INSIGHTS */
+    .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:12px}
+    .icard{background:var(--white);border:1px solid var(--border);border-left:3px solid var(--blue);
+      border-radius:0 var(--r-lg) var(--r-lg) 0;padding:14px 16px;box-shadow:var(--sh);
+      transition:transform 0.21s var(--ease),box-shadow 0.21s var(--ease)}
+    .icard:hover{transform:translateY(-2px);box-shadow:var(--sh-blue)}
+    .icard.good{border-left-color:var(--green)}.icard.warn{border-left-color:var(--amber)}
+    .icard.danger{border-left-color:var(--red)}.icard.info{border-left-color:var(--purple)}
+    .ico{font-size:1.1rem;margin-bottom:5px}
+    .itl{font-size:0.66rem;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px}
+    .icard.good .itl{color:var(--green)}.icard.warn .itl{color:var(--amber)}
+    .icard.danger .itl{color:var(--red)}.icard.info .itl{color:var(--purple)}
+    .ibd{font-size:0.79rem;color:var(--muted);line-height:1.53}
+    /* WoW side-by-side */
+    .wow-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+    @media(max-width:640px){.wow-grid{grid-template-columns:1fr}}
+    .wcard{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:16px;box-shadow:var(--sh-md)}
+    .wcard.t-s{border-top:3px solid var(--blue)}.wcard.g-s{border-top:3px solid var(--green)}
+    .wc-title{font-size:0.75rem;font-weight:800;color:var(--navy);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em}
+    footer{background:var(--navy-d);padding:14px 32px;display:flex;align-items:center;
+      justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:0.70rem;color:rgba(255,255,255,0.52)}
+    .fbrand{color:#fff;font-weight:700;font-size:0.79rem}
+    @media(max-width:640px){.hi{flex-direction:column;align-items:flex-start}.hbadge{margin-left:0}main{padding:18px 12px}.acc-tots{margin-left:0}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="logo-pair">
+      <div class="logo"><span class="l1">TIKC</span><span class="l2">Knowledge</span></div>
+      <div class="logo"><span class="l1" style="font-size:0.78rem">GCI</span><span class="l2">GovCon</span></div>
+    </div>
+    <div class="htxt">
+      <h1>Social Media Analytics &mdash; Dual Account Report</h1>
+      <p>Team Integrity Knowledge Center &amp; GovCon ISource &nbsp;&middot;&nbsp; Facebook &middot; Instagram &middot; LinkedIn</p>
+    </div>
+    <div class="hbadge">
+      <div class="hb-t">Nov 30 &ndash; Dec 6, 2026</div>
+      <div class="hb-s">Generated December 7, 2026</div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="b-green">&#x1F7E2; <strong>GovCon ISource Instagram: +33 followers from just 2 posts.</strong> GCI totals <strong>1,664 impressions (+12.4% WoW)</strong>, with Instagram at <strong>1,491 impressions (745 per post), 63 likes, 53 comments, 35 shares and +33 new followers</strong> &mdash; more than double the best weekly follower gain in earlier reports (+16). GCI Instagram now <strong>out-earns TIKC Instagram</strong> on impressions (1,491 vs 1,276), likes (63 vs 41), comments (53 vs 6), shares (35 vs 5) and followers (+33 vs +5), with 2 posts against 7. Facebook rose 15.4% to 165 and the Tue+Thu posting cadence is back.</div>
+<div class="b-blue">&#x1F4D8; <strong>TIKC holds steady: 2,110 impressions (&minus;3.7% WoW).</strong> Facebook grew <strong>10.9% to 568</strong> (Monday Nov 30 alone: 267), Instagram held at <strong>1,276</strong> with one post a day Mon&ndash;Sat (best day Tue Dec 1: 363), and LinkedIn eased 7.0% to 266. Shares slipped from 137 to 116 and followers were flat at +5.</div>
+<div class="b-amber" style="font-size:0.78rem">&#x2139;&#xFE0F; <strong>Data notes:</strong> the platform&rsquo;s comparison suggests last week&rsquo;s Instagram figures were revised up after the week closed (TIKC ~1,394 &rarr; ~1,417, GCI ~1,335 &rarr; ~1,420), so this week&rsquo;s Instagram numbers may also rise slightly. Week-over-week changes here use the figures published last week. GCI audience demographics were not returned this week, and LinkedIn figures for the newest week are provisional.</div>
+
+<section>
+  <div class="acc-hd t"><div class="acc-ico t"><span>TIKC</span></div>
+    <div class="acc-title"><h2>Team Integrity Knowledge Center</h2><p>Nov 30 &ndash; Dec 6, 2026 &nbsp;&middot;&nbsp; Facebook &middot; Instagram &middot; LinkedIn</p></div>
+    <div class="acc-tots"><div><div class="at-v">2,110</div><div class="at-l">Total Imp.</div></div><div><div class="at-v">46</div><div class="at-l">Likes</div></div><div><div class="at-v">116</div><div class="at-l">Shares</div></div><div><div class="at-v">+5</div><div class="at-l">New Followers</div></div></div></div>
+  <div class="slabel">&#x1F4CA; TIKC &mdash; Weekly KPIs</div>
+  <div class="kgrid">
+    <div class="kcard at"><div class="ki">&#x1F4F8;</div><div class="kv">1,276</div><div class="kl">IG Impressions</div><div class="ks dn">&#x25BC; &minus;8.5% WoW</div></div>
+    <div class="kcard gt"><div class="ki">&#x1F4D8;</div><div class="kv">568</div><div class="kl">FB Impressions</div><div class="ks up">&#x25B2; +10.9% WoW</div></div>
+    <div class="kcard at"><div class="ki">&#x1F4BC;</div><div class="kv">266</div><div class="kl">LI Impressions</div><div class="ks dn">&#x25BC; &minus;7.0% WoW</div></div>
+    <div class="kcard at"><div class="ki">&#x1F504;</div><div class="kv">116</div><div class="kl">Total Shares</div><div class="ks dn">&#x25BC; &minus;15.3% (FB 111)</div></div>
+    <div class="kcard bt"><div class="ki">&#x1F465;</div><div class="kv">+5</div><div class="kl">New Followers</div><div class="ks nu">Flat WoW (all IG)</div></div>
+    <div class="kcard bt"><div class="ki">&#x1F441;&#xFE0F;</div><div class="kv">2,110</div><div class="kl">Total Impressions</div><div class="ks dn">&#x25BC; &minus;3.7% WoW</div></div>
+  </div>
+  <div class="slabel">&#x1F3C6; TIKC Platform Comparison</div>
+  <div class="twrap"><table>
+    <thead><tr class="bh"><th>Platform</th><th>Posts</th><th>Impressions</th><th>WoW</th><th>Reach</th><th>Likes</th><th>Comments</th><th>Shares</th><th>New Fol.</th><th>Imp/Post</th></tr></thead>
+    <tbody>
+      <tr class="hi-row"><td class="ig-c">&#x1F4F8; Instagram</td><td>7</td><td class="pk">1,276</td><td class="lo">&#x25BC; &minus;8.5%</td><td>459</td><td class="pk">41</td><td>6</td><td>5</td><td class="pk">+5</td><td class="pk">182.3</td></tr>
+      <tr><td class="fb-c">&#x1F4D8; Facebook</td><td>25</td><td>568</td><td class="hi">&#x25B2; +10.9%</td><td>97</td><td>2</td><td>0</td><td class="pk">111</td><td>0</td><td>22.7</td></tr>
+      <tr><td class="li-c">&#x1F4BC; LinkedIn</td><td>23</td><td>266</td><td class="lo">&#x25BC; &minus;7.0%</td><td>134</td><td>3</td><td>0</td><td>0</td><td>0</td><td>11.6</td></tr>
+    </tbody>
+    <tfoot><tr><td>TOTAL</td><td>55</td><td>2,110</td><td style="color:#fca5a5">&#x25BC; &minus;3.7%</td><td>690</td><td>46</td><td>6</td><td>116</td><td>+5</td><td>&mdash;</td></tr></tfoot>
+  </table></div>
+  <div class="slabel">&#x1F5D3;&#xFE0F; TIKC Daily Breakdown (Nov 30 &ndash; Dec 6)</div>
+  <div class="twrap"><table>
+    <thead><tr class="bh"><th>Day</th><th>Date</th><th>FB</th><th>IG</th><th>LI</th><th>Combined</th><th>Posts</th><th>Likes</th><th>New Fol.</th><th>Notes</th></tr></thead>
+    <tbody><tr><td>Mon</td><td>Nov 30</td><td class="fb-c">267</td><td class="ig-c">151</td><td class="li-c">22</td><td class="pk">440</td><td>7</td><td>8</td><td>+0</td><td class="mu"><b>FB Mon: 267 = best FB day</b> (47% of the FB week); IG 151</td></tr><tr class="hi-row"><td>Tue</td><td>Dec 1</td><td class="fb-c">82</td><td class="ig-c">363</td><td class="li-c">74</td><td class="pk">519</td><td>9</td><td>2</td><td>+0</td><td class="mu"><b>IG Tue 363 = best IG day</b>; LI best day (74); 9 posts</td></tr><tr><td>Wed</td><td>Dec 2</td><td class="fb-c">68</td><td class="ig-c">221</td><td class="li-c">53</td><td class="pk">342</td><td>9</td><td>6</td><td>+0</td><td class="mu">IG 221; LI 53; 9 posts</td></tr><tr><td>Thu</td><td>Dec 3</td><td class="fb-c">32</td><td class="ig-c">174</td><td class="li-c">36</td><td class="pk">242</td><td>9</td><td>10</td><td>+2</td><td class="mu">IG 174; +2 IG followers; 10 likes</td></tr><tr><td>Fri</td><td>Dec 4</td><td class="fb-c">42</td><td class="ig-c">157</td><td class="li-c">44</td><td class="pk">243</td><td>10</td><td>9</td><td>+2</td><td class="mu">Busiest posting day (10 posts incl. 2 IG); +2 followers</td></tr><tr><td>Sat</td><td>Dec 5</td><td class="fb-c">31</td><td class="ig-c">159</td><td class="li-c">37</td><td class="pk">227</td><td>8</td><td>8</td><td>+1</td><td class="mu">IG 159; FB 31</td></tr><tr><td>Sun</td><td>Dec 6</td><td class="fb-c">46</td><td class="ig-c">51</td><td class="li-c">0</td><td class="pk">97</td><td>3</td><td>3</td><td>+0</td><td class="mu">No LI posts on Sunday; quietest day</td></tr></tbody>
+    <tfoot><tr><td colspan="2">TOTAL</td><td>568</td><td>1,276</td><td>266</td><td>2,110</td><td>55</td><td>46</td><td>+5</td><td></td></tr></tfoot>
+  </table></div>
+  <div class="slabel">&#x1F464; TIKC Instagram Audience</div>
+  <div class="b-green" style="margin-bottom:14px;font-size:0.78rem">35&ndash;54 is <strong>58.7%</strong> of the audience, and the 55+ group grew to <strong>19.6%</strong>. The male share rebounded to <strong>49.2%</strong> (from 44.1% two weeks ago).</div>
+  <div class="demo-grid"><div class="demo-card"><div class="demo-title">&#x1F6B9; TIKC IG Gender (n=526)</div><div class="demo-bar-row"><span class="demo-label">Male</span><div class="demo-bg"><div class="demo-fill" style="width:49.2%;background:linear-gradient(90deg,#1D4ED8,#3B82F6)"></div></div><span class="demo-pct">49.2%</span></div><div class="demo-bar-row"><span class="demo-label">Female</span><div class="demo-bg"><div class="demo-fill" style="width:34.6%;background:linear-gradient(90deg,#9D174D,#EC4899)"></div></div><span class="demo-pct">34.6%</span></div><div class="demo-bar-row"><span class="demo-label">Unknown</span><div class="demo-bg"><div class="demo-fill" style="width:16.2%;background:#CBD5E1"></div></div><span class="demo-pct">16.2%</span></div></div><div class="demo-card"><div class="demo-title">&#x1F4CA; TIKC IG Age (n=526)</div><div class="demo-bar-row"><span class="demo-label">35&ndash;44</span><div class="demo-bg"><div class="demo-fill" style="width:32.3%;background:linear-gradient(90deg,#1D4ED8,#3B82F6)"></div></div><span class="demo-pct">32.3%</span></div><div class="demo-bar-row"><span class="demo-label">45&ndash;54</span><div class="demo-bg"><div class="demo-fill" style="width:26.4%;background:linear-gradient(90deg,#1D4ED8,#3B82F6)"></div></div><span class="demo-pct">26.4%</span></div><div class="demo-bar-row"><span class="demo-label">25&ndash;34</span><div class="demo-bg"><div class="demo-fill" style="width:16.9%;background:linear-gradient(90deg,#0369A1,#38BDF8)"></div></div><span class="demo-pct">16.9%</span></div><div class="demo-bar-row"><span class="demo-label">55&ndash;64</span><div class="demo-bg"><div class="demo-fill" style="width:14.1%;background:linear-gradient(90deg,#0369A1,#38BDF8)"></div></div><span class="demo-pct">14.1%</span></div><div class="demo-bar-row"><span class="demo-label">65+</span><div class="demo-bg"><div class="demo-fill" style="width:5.5%;background:#CBD5E1"></div></div><span class="demo-pct">5.5%</span></div><div class="demo-bar-row"><span class="demo-label">18&ndash;24</span><div class="demo-bg"><div class="demo-fill" style="width:4.8%;background:#CBD5E1"></div></div><span class="demo-pct">4.8%</span></div></div></div>
+</section>
+
+<section>
+  <div class="acc-hd g"><div class="acc-ico g"><span>GCI</span></div>
+    <div class="acc-title"><h2>GovCon ISource</h2><p>Nov 30 &ndash; Dec 6, 2026 &nbsp;&middot;&nbsp; Facebook &middot; Instagram &middot; LinkedIn</p></div>
+    <div class="acc-tots"><div><div class="at-v">1,664</div><div class="at-l">Total Imp.</div></div><div><div class="at-v">66</div><div class="at-l">Likes</div></div><div><div class="at-v">53</div><div class="at-l">Comments</div></div><div><div class="at-v">+36</div><div class="at-l">New Followers</div></div></div></div>
+  <div class="slabel gr">&#x1F4CA; GCI &mdash; Weekly KPIs</div>
+  <div class="kgrid">
+    <div class="kcard gt"><div class="ki">&#x1F4F8;</div><div class="kv">1,491</div><div class="kl">IG Impressions</div><div class="ks up">&#x25B2; +11.7% WoW</div></div>
+    <div class="kcard gt"><div class="ki">&#x1F465;</div><div class="kv">+33</div><div class="kl">IG New Followers</div><div class="ks up">&#x25B2; from +15 &mdash; 2x any prior week</div></div>
+    <div class="kcard gt"><div class="ki">&#x1F3AF;</div><div class="kv">745</div><div class="kl">IG Imp / Post</div><div class="ks up">&#x25B2; +67.5% (prev 445)</div></div>
+    <div class="kcard gt"><div class="ki">&#x1F4AC;</div><div class="kv">53</div><div class="kl">IG Comments</div><div class="ks up">&#x25B2; +8.2% WoW</div></div>
+    <div class="kcard gt"><div class="ki">&#x1F4D8;</div><div class="kv">165</div><div class="kl">FB Impressions</div><div class="ks up">&#x25B2; +15.4% WoW</div></div>
+    <div class="kcard gt"><div class="ki">&#x1F441;&#xFE0F;</div><div class="kv">1,664</div><div class="kl">Total Impressions</div><div class="ks up">&#x25B2; +12.4% WoW</div></div>
+  </div>
+  <div class="slabel gr">&#x1F3C6; GCI Platform Comparison</div>
+  <div class="twrap"><table>
+    <thead><tr class="gh"><th>Platform</th><th>Posts</th><th>Impressions</th><th>WoW</th><th>Reach</th><th>Likes</th><th>Comments</th><th>Shares</th><th>New Fol.</th><th>Imp/Post</th></tr></thead>
+    <tbody>
+      <tr class="hi-row"><td class="ig-c">&#x1F4F8; Instagram</td><td>2</td><td class="pk">1,491</td><td class="hi">&#x25B2; +11.7%</td><td>99</td><td class="pk">63</td><td class="pk">53</td><td class="pk">35</td><td class="pk">+33</td><td class="pk">745.5</td></tr>
+      <tr><td class="fb-c">&#x1F4D8; Facebook</td><td>2</td><td>165</td><td class="hi">&#x25B2; +15.4%</td><td>53</td><td>3</td><td>0</td><td>0</td><td>+3</td><td>82.5</td></tr>
+      <tr><td class="li-c">&#x1F4BC; LinkedIn</td><td>2</td><td>8</td><td class="hi">&#x25B2; +300%</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4.0</td></tr>
+    </tbody>
+    <tfoot><tr><td>TOTAL</td><td>6</td><td>1,664</td><td style="color:#86efac">&#x25B2; +12.4%</td><td>153</td><td>66</td><td>53</td><td>35</td><td>+36</td><td>&mdash;</td></tr></tfoot>
+  </table></div>
+  <div class="slabel gr">&#x1F5D3;&#xFE0F; GCI Daily Breakdown (Nov 30 &ndash; Dec 6)</div>
+  <div class="twrap"><table>
+    <thead><tr class="gh"><th>Day</th><th>Date</th><th>FB</th><th>IG</th><th>LI</th><th>Combined</th><th>Posts</th><th>Likes</th><th>New Fol.</th><th>Notes</th></tr></thead>
+    <tbody><tr><td>Mon</td><td>Nov 30</td><td class="fb-c">65</td><td class="ig-c">164</td><td class="li-c">0</td><td class="pk">229</td><td>0</td><td>10</td><td>+9</td><td class="mu">IG carry-over 164; <b>+9 followers</b> (best day: 7 IG + 2 FB); 12 IG comments</td></tr><tr><td>Tue</td><td>Dec 1</td><td class="fb-c">32</td><td class="ig-c">236</td><td class="li-c">8</td><td class="pk">276</td><td>3</td><td>8</td><td>+5</td><td class="mu">Tue posts (FB, IG, LI): IG 236; FB 32; LI 8</td></tr><tr class="hi-row"><td>Wed</td><td>Dec 2</td><td class="fb-c">13</td><td class="ig-c">294</td><td class="li-c">0</td><td class="pk">307</td><td>0</td><td>7</td><td>+7</td><td class="mu"><b>Best day: 307</b> &mdash; IG 294 on day 2 of Tue post; +7 followers</td></tr><tr><td>Thu</td><td>Dec 3</td><td class="fb-c">12</td><td class="ig-c">260</td><td class="li-c">0</td><td class="pk">272</td><td>3</td><td>12</td><td>+5</td><td class="mu">Thu posts: IG 260; 12 likes; +5 followers</td></tr><tr><td>Fri</td><td>Dec 4</td><td class="fb-c">12</td><td class="ig-c">213</td><td class="li-c">0</td><td class="pk">225</td><td>0</td><td>6</td><td>+3</td><td class="mu">IG 213; 10 comments</td></tr><tr><td>Sat</td><td>Dec 5</td><td class="fb-c">10</td><td class="ig-c">190</td><td class="li-c">0</td><td class="pk">200</td><td>0</td><td>11</td><td>+7</td><td class="mu">IG 190; +7 followers (6 IG + 1 FB)</td></tr><tr><td>Sun</td><td>Dec 6</td><td class="fb-c">21</td><td class="ig-c">134</td><td class="li-c">0</td><td class="pk">155</td><td>0</td><td>12</td><td>+0</td><td class="mu">Sunday: IG 134 still; 12 likes</td></tr></tbody>
+    <tfoot><tr><td colspan="2">TOTAL</td><td>165</td><td>1,491</td><td>8</td><td>1,664</td><td>6</td><td>66</td><td>+36</td><td></td></tr></tfoot>
+  </table></div>
+  <div class="b-amber" style="font-size:0.78rem">&#x26A0;&#xFE0F; IG reach was only <strong>99 accounts</strong> for 1,491 impressions (about 15 views each), and reach is down 58% WoW. The audience is small and very engaged; the +33 followers should widen it next week.</div>
+</section>
+
+<section>
+  <div class="slabel">&#x1F4C8; Week-over-Week (vs Nov 23&ndash;29, as published)</div>
+  <div class="wow-grid">
+    <div class="wcard t-s"><div class="wc-title">&#x1F535; TIKC</div><div class="twrap" style="box-shadow:none;border:none;margin:0"><table>
+      <thead><tr class="bh"><th>Metric</th><th>Prior Wk</th><th>This Wk</th><th>&#x394;</th></tr></thead><tbody>
+      <tr><td class="ig-c">Instagram</td><td>1,394</td><td>1,276</td><td class="lo">&#x25BC; &minus;8.5%</td></tr>
+      <tr><td class="fb-c">Facebook</td><td>512</td><td class="pk">568</td><td class="hi">&#x25B2; +10.9%</td></tr>
+      <tr><td class="li-c">LinkedIn</td><td>286</td><td>266</td><td class="lo">&#x25BC; &minus;7.0%</td></tr>
+      <tr><td>Shares</td><td>137</td><td>116</td><td class="lo">&#x25BC; &minus;15.3%</td></tr>
+      <tr><td>Likes</td><td>47</td><td>46</td><td class="lo">&#x25BC; &minus;2.1%</td></tr>
+      <tr><td>Followers</td><td>+5</td><td>+5</td><td class="nu">Flat</td></tr>
+      <tr><td>All Posts</td><td>61</td><td>55</td><td class="lo">&#x25BC; &minus;9.8%</td></tr></tbody>
+      <tfoot><tr><td>TOTAL</td><td>2,192</td><td>2,110</td><td style="color:#fca5a5">&#x25BC; &minus;3.7%</td></tr></tfoot></table></div></div>
+    <div class="wcard g-s"><div class="wc-title">&#x1F7E2; GCI</div><div class="twrap" style="box-shadow:none;border:none;margin:0"><table>
+      <thead><tr class="gh"><th>Metric</th><th>Prior Wk</th><th>This Wk</th><th>&#x394;</th></tr></thead><tbody>
+      <tr><td class="ig-c">Instagram</td><td>1,335</td><td class="pk">1,491</td><td class="hi">&#x25B2; +11.7%</td></tr>
+      <tr><td class="fb-c">Facebook</td><td>143</td><td>165</td><td class="hi">&#x25B2; +15.4%</td></tr>
+      <tr><td class="li-c">LinkedIn</td><td>2</td><td>8</td><td class="hi">&#x25B2; +300%</td></tr>
+      <tr><td>Likes</td><td>55</td><td>66</td><td class="hi">&#x25B2; +20.0%</td></tr>
+      <tr><td>Comments</td><td>49</td><td>53</td><td class="hi">&#x25B2; +8.2%</td></tr>
+      <tr><td>Followers</td><td>+18</td><td class="pk">+36</td><td class="hi">&#x25B2; +100%</td></tr>
+      <tr><td>IG Imp/Post</td><td>445.0</td><td>745.5</td><td class="hi">&#x25B2; +67.5%</td></tr></tbody>
+      <tfoot><tr><td>TOTAL</td><td>1,480</td><td>1,664</td><td style="color:#86efac">&#x25B2; +12.4%</td></tr></tfoot></table></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="slabel">&#x1F4C8; Visual Analytics</div>
+  <div class="cgrid">
+    <div class="ch cfull"><div class="ch-title">TIKC &mdash; Daily Impressions by Platform (Nov 30 &ndash; Dec 6)</div><canvas id="cTL"></canvas></div>
+    <div class="ch cfull"><div class="ch-title">GCI &mdash; Daily Impressions by Platform (Nov 30 &ndash; Dec 6)</div><canvas id="cGL"></canvas></div>
+    <div class="ch"><div class="ch-title">TIKC Impressions Split</div><canvas id="cTPie"></canvas></div>
+    <div class="ch"><div class="ch-title">GCI Impressions Split</div><canvas id="cGPie"></canvas></div>
+    <div class="ch"><div class="ch-title">TIKC IG Likes &amp; Followers by Day</div><canvas id="cTLk"></canvas></div>
+    <div class="ch"><div class="ch-title">GCI IG Comments &amp; Followers by Day</div><canvas id="cGCm"></canvas></div>
+    <div class="ch cfull"><div class="ch-title">TIKC Historical: Weekly IG vs FB Impressions (gaps = weeks not pulled; Nov 16 is platform-implied)</div><canvas id="cTH"></canvas></div>
+    <div class="ch cfull"><div class="ch-title">GCI Historical: Weekly Total &amp; IG Impressions (gaps = weeks not pulled; Nov 16 is platform-implied)</div><canvas id="cGH"></canvas></div>
+  </div>
+</section>
+
+<section>
+  <div class="slabel">&#x1F4A1; Key Insights &amp; Recommendations</div>
+  <div class="igrid">
+    <div class="icard good"><div class="ico">&#x1F680;</div><div class="itl">GCI Instagram Is the Growth Engine</div><div class="ibd">Two posts drew 1,491 impressions, 53 comments, 35 shares and +33 followers, and the posts kept earning 134&ndash;294 impressions every day of the week. Keep the Tue+Thu slots and repeat the topics and question-style hooks that sparked the comments.</div></div>
+    <div class="icard good"><div class="ico">&#x1F501;</div><div class="itl">Quality Beats Volume</div><div class="ibd">GCI earned 745 impressions per post from 2 posts; TIKC earned 182 per post from 7. TIKC&rsquo;s Oct 19&ndash;25 week reached 660 per post from 3 posts. Try 3&ndash;4 high-effort TIKC Instagram posts a week, modelled on GCI&rsquo;s.</div></div>
+    <div class="icard info"><div class="ico">&#x1F465;</div><div class="itl">Widen GCI&rsquo;s Reach</div><div class="ibd">Reach was only 99 accounts (about 15 views each). With +33 new followers, add reshares, Stories and tagged collaborations so the next posts reach beyond the existing audience.</div></div>
+    <div class="icard good"><div class="ico">&#x1F4D8;</div><div class="itl">Facebook Up on Both Accounts</div><div class="ibd">TIKC FB rose 10.9% to 568, with Monday Nov 30 delivering 267 (47% of the week). GCI FB rose 15.4% to 165. Plan the strongest Facebook post for Monday. TIKC FB shares eased to 111 from 135.</div></div>
+    <div class="icard warn"><div class="ico">&#x1F4BC;</div><div class="itl">LinkedIn Needs a Reset</div><div class="ibd">TIKC LinkedIn delivered 266 impressions from 23 posts (11.6 each) and posted nothing on Sunday. Fewer, professional-tone posts with a clear point of view would likely lift the per-post yield. GCI LinkedIn (8) is negligible.</div></div>
+    <div class="icard info"><div class="ico">&#x1F50E;</div><div class="itl">Audience and Data Hygiene</div><div class="ibd">TIKC IG is 58.7% aged 35&ndash;54 and 49.2% male. Instagram numbers get revised upward after a week closes (about 2&ndash;6% last week), so quote the previous week&rsquo;s figure from this report&rsquo;s comparison rather than the old one.</div></div>
+  </div>
+</section>
+</main>
+<footer><span class="fbrand">TIKC &amp; GovCon ISource</span><span>Social Media Analytics &middot; Nov 30 &ndash; Dec 6, 2026 &middot; Generated December 7, 2026</span><span style="font-style:italic">GCI IG +33 followers</span></footer>
+<script>
+const D=["Mon 11/30", "Tue 12/1", "Wed 12/2", "Thu 12/3", "Fri 12/4", "Sat 12/5", "Sun 12/6"];
+const gc={color:"#94A3B8",font:{size:11}},GD="rgba(226,232,240,0.8)";
+const FB="rgba(29,78,216,",IG="rgba(157,23,77,",LI="rgba(3,105,161,";
+const opt={responsive:true,plugins:{legend:{labels:{color:"#334155",font:{size:11},boxWidth:11}}},scales:{x:{grid:{color:GD},ticks:gc},y:{grid:{color:GD},ticks:gc}}};
+function line(id,fb,ig,li,pr){new Chart(document.getElementById(id),{type:"line",data:{labels:D,datasets:[
+ {label:"Facebook",data:fb,borderColor:FB+"0.9)",backgroundColor:FB+"0.07)",borderWidth:2.5,pointRadius:pr[0],tension:0.35,fill:true},
+ {label:"Instagram",data:ig,borderColor:IG+"0.9)",backgroundColor:IG+"0.07)",borderWidth:2.5,pointRadius:pr[1],tension:0.35,fill:true},
+ {label:"LinkedIn",data:li,borderColor:LI+"0.9)",backgroundColor:LI+"0.05)",borderWidth:2.5,pointRadius:4,tension:0.35,fill:true}]},options:opt});}
+line("cTL",[267, 82, 68, 32, 42, 31, 46],[151, 363, 221, 174, 157, 159, 51],[22, 74, 53, 36, 44, 37, 0],[[9,4,4,4,4,4,4],[4,8,4,4,4,4,4]]);
+line("cGL",[65, 32, 13, 12, 12, 10, 21],[164, 236, 294, 260, 213, 190, 134],[0, 8, 0, 0, 0, 0, 0],[4,[4,4,8,5,4,4,4]]);
+function pie(id,lab,data){new Chart(document.getElementById(id),{type:"doughnut",data:{labels:lab,datasets:[{data:data,backgroundColor:[IG+"0.7)",FB+"0.7)",LI+"0.7)"],borderColor:"#fff",borderWidth:2}]},options:{responsive:true,cutout:"60%",plugins:{legend:{position:"bottom",labels:{color:"#334155",font:{size:10},boxWidth:10}}}}});}
+pie("cTPie",["Instagram (1,276)","Facebook (568)","LinkedIn (266)"],[1276,568,266]);
+pie("cGPie",["Instagram (1,491)","Facebook (165)","LinkedIn (8)"],[1491,165,8]);
+new Chart(document.getElementById("cTLk"),{type:"bar",data:{labels:D,datasets:[{label:"IG Likes",data:[8, 2, 6, 9, 7, 7, 2],backgroundColor:IG+"0.7)",borderRadius:4},{label:"New Followers",data:[0, 0, 0, 2, 2, 1, 0],backgroundColor:"rgba(37,99,235,0.75)",borderRadius:4}]},options:{responsive:true,plugins:opt.plugins,scales:{x:{grid:{color:GD},ticks:gc},y:{grid:{color:GD},ticks:gc}}}});
+new Chart(document.getElementById("cGCm"),{type:"bar",data:{labels:D,datasets:[{label:"IG Comments",data:[12, 8, 6, 8, 10, 5, 4],backgroundColor:IG+"0.65)",borderRadius:4},{label:"New Followers",data:[9, 5, 7, 5, 3, 7, 0],backgroundColor:"rgba(21,128,61,0.75)",borderRadius:4}]},options:{responsive:true,plugins:opt.plugins,scales:{x:{grid:{color:GD},ticks:gc},y:{grid:{color:GD},ticks:gc}}}});
+const W=["Aug 24","Aug 31","Sep 7","Sep 14","Sep 21","Sep 28","Oct 5","Oct 12","Oct 19","Oct 26","Nov 2","Nov 9","Nov 16*","Nov 23","Nov 30 ★"];
+new Chart(document.getElementById("cTH"),{type:"bar",data:{labels:W,datasets:[
+ {label:"Instagram",data:[1470,494,692,759,1746,1258,879,1780,1979,1724,null,null,2908,1394,1276],backgroundColor:IG+"0.7)",borderRadius:5},
+ {label:"Facebook",data:[1893,1278,1044,1058,1849,1895,2789,734,524,230,null,null,373,512,568],backgroundColor:FB+"0.7)",borderRadius:5}]},options:{responsive:true,plugins:opt.plugins,scales:{x:{grid:{display:false},ticks:{color:"#334155",font:{size:9,weight:"700"}}},y:{grid:{color:GD},ticks:gc}}}});
+new Chart(document.getElementById("cGH"),{type:"bar",data:{labels:W,datasets:[
+ {label:"Total",data:[672,307,341,839,446,309,230,421,516,1688,null,null,2141,1480,1664],backgroundColor:"rgba(21,128,61,0.75)",borderRadius:5},
+ {label:"Instagram",data:[560,206,286,740,378,248,213,397,508,1678,null,null,2133,1335,1491],backgroundColor:IG+"0.6)",borderRadius:5}]},options:{responsive:true,plugins:opt.plugins,scales:{x:{grid:{display:false},ticks:{color:"#334155",font:{size:9,weight:"700"}}},y:{grid:{color:GD},ticks:gc}}}});
+</script>
+</body></html>
